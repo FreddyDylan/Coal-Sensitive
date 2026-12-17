@@ -23,7 +23,7 @@ authors:
     given-names: "Xin"
     orcid: "https://orcid.org/0000-0002-4688-2948"
     affiliation: "Southwest Petroleum University"
-version: 0.4.0
+version: 0.4.1
 date-released: 2026-12-17
 repository-code: "https://github.com/FreddyDylan/Coal-Sensitive"
 url: "https://github.com/FreddyDylan/Coal-Sensitive"

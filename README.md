@@ -40,12 +40,13 @@ Reproduce the bundled CT subvolume cases and the native-resolution segmentation 
 cd real_cases
 python run_real_cases.py --output results --verify
 
-# Native-resolution segmentation, R07 (Table VI), and 100/F172 (Table S8) checks
+# Native-resolution segmentation, R07 (Table VI), 100/F172 (Table S8), and Table S9 checks
 cd ../segmentation_study
 python example.py
 python reproduce_r07.py
 python check_r07_independent.py .
 python reproduce_f172.py --geometry f172_geometry.npz
+python reproduce_table_s9.py
 ```
 
 ## Model formulation
@@ -99,7 +100,7 @@ Additional unit tests (`test_coal_sensitive.py`) verify flow conservation, bound
 ## Subvolume datasets and segmentation study
 
 - [`real_cases/`](real_cases/README.md) contains two downsampled $20^3$-voxel subvolumes (`100/F007` and `60/F039`), shared calibration curves, and 212-subvolume endpoint tables under linear boundary pressure.
-- [`segmentation_study/`](segmentation_study/README.md) contains the native-resolution MAD–Otsu and fixed-interval segmentation routines, 3-D multiscale Hessian and local adaptive baseline comparisons, linear vs. no-flow lateral boundary comparisons across all 212 subvolumes, heterogeneous dual-function and permeability-contrast tests, same-resolution nested scaling and oversampling benchmarks, matched voxel-removal controls, derived binary masks (`r07_geometry.npz` and `f172_geometry.npz`), and scripts reproducing Table VI and Supplementary Table S8.
+- [`segmentation_study/`](segmentation_study/README.md) contains the native-resolution MAD–Otsu, fixed-interval, 3-D multiscale Hessian, and local adaptive segmentation routines (`ct_network.py`), linear vs. no-flow lateral boundary comparisons across all 212 subvolumes, heterogeneous dual-function and permeability-contrast tests, same-resolution nested scaling and oversampling benchmarks, matched voxel-removal controls, derived binary masks (`r07_geometry.npz` and `f172_geometry.npz`), and scripts reproducing Table VI and Supplementary Tables S8 and S9.
 
 Complete raw CT volumes and laboratory records remain outside this repository and are available from the corresponding author upon reasonable request under applicable data agreements.
 

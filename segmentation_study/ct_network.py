@@ -2,7 +2,8 @@
 import numpy as np
 from scipy import ndimage as ndi, sparse
 from scipy.sparse.linalg import cg
-from skimage.filters import threshold_multiotsu
+from skimage.feature import hessian_matrix, hessian_matrix_eigvals
+from skimage.filters import threshold_multiotsu, threshold_otsu
 from skimage.graph import MCP
 
 SIX = ndi.generate_binary_structure(3, 1)
@@ -32,6 +33,58 @@ def segment(raw):
     mask, keep = filter_components(high)
     return mask,dict(median_DN=median,robust_cutoff_DN=float(cutoff),otsu_upper_bin=threshold,
                          bright_cells=int(high.sum()),accepted_components=int(keep.sum()))
+
+
+def segment_hessian(raw, sigmas=(0.8, 1.4, 2.2), alpha=0.5, beta=0.5, bright_only=True):
+    """3-D multiscale Hessian planar sheetness filter followed by Otsu thresholding."""
+    vol = raw.astype(np.float64)
+    vmin, vmax = np.percentile(vol, [1, 99.5])
+    if vmax > vmin:
+        vol = np.clip((vol - vmin) / (vmax - vmin), 0.0, 2.0)
+    best = np.zeros_like(vol)
+    for sigma in sigmas:
+        hess = hessian_matrix(vol, sigma=sigma, order="rc", use_gaussian_derivatives=True)
+        eigs = hessian_matrix_eigvals(hess)
+        order = np.argsort(np.abs(eigs), axis=0)
+        l1 = np.take_along_axis(eigs, order[0:1], axis=0)[0]
+        l2 = np.take_along_axis(eigs, order[1:2], axis=0)[0]
+        l3 = np.take_along_axis(eigs, order[2:3], axis=0)[0]
+        abs_l3 = np.abs(l3) + 1e-12
+        rb = np.abs(l2) / abs_l3
+        ra = np.abs(l1) / abs_l3
+        s_norm = np.sqrt(l1**2 + l2**2 + l3**2)
+        c = 0.5 * float(np.max(s_norm)) + 1e-12
+        sheet = (np.exp(-(rb**2) / (2 * alpha**2))
+                 * np.exp(-(ra**2) / (2 * beta**2))
+                 * (1.0 - np.exp(-(s_norm**2) / (2 * c**2))))
+        if bright_only:
+            sheet = np.where(l3 < 0, sheet, 0.0)
+        best = np.maximum(best, sheet)
+    pos = best[best > 0]
+    if pos.size < 16:
+        empty = np.zeros(raw.shape, dtype=bool)
+        return empty, dict(sigmas=tuple(sigmas), bright_only=bool(bright_only),
+                           otsu_threshold=None, accepted_components=0)
+    thr = float(threshold_otsu(pos))
+    cand = best >= thr
+    mask, keep = filter_components(cand)
+    return mask, dict(sigmas=tuple(sigmas), bright_only=bool(bright_only),
+                      otsu_threshold=thr, bright_cells=int(cand.sum()),
+                      accepted_components=int(keep.sum()))
+
+
+def segment_local_adaptive(raw, size=9, k=1.5):
+    """3-D local adaptive thresholding (local mean + k * SD over a size^3 window)."""
+    vol = raw.astype(np.float64)
+    mean = ndi.uniform_filter(vol, size=size, mode="reflect")
+    sq_mean = ndi.uniform_filter(vol * vol, size=size, mode="reflect")
+    std = np.sqrt(np.maximum(sq_mean - mean * mean, 0.0))
+    cand = vol > (mean + k * std)
+    mask, keep = filter_components(cand)
+    return mask, dict(size=int(size), k=float(k), bright_cells=int(cand.sum()),
+                      accepted_components=int(keep.sum()))
+
+
 def attribute(mask, native):
     components, count=ndi.label(mask,SIX)
     ids=np.unique(native[(native>0)&mask])

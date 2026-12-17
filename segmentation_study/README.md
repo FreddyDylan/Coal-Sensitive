@@ -18,18 +18,22 @@ python check_r07_independent.py .
 
 # 4. Reproduce Fig. 9, Supplementary Fig. S5, and all 18 fixed-mask partitions in Table S8 (100/F172)
 python reproduce_f172.py --geometry f172_geometry.npz
+
+# 5. Reproduce all 100 heterogeneous dual-function rows and six calibration checks in Table S9
+python reproduce_table_s9.py
 ```
 
 ## Scripts and Derived Geometry
 
 | File | Role |
 |---|---|
-| `ct_network.py` | Native-grid MAD–Otsu and fixed-interval segmentation, six-connected label matching, 3-D finite-volume solver (`solve_x`, supporting linear and no-flow lateral boundaries), and matched voxel-removal controls |
+| `ct_network.py` | Native-grid MAD–Otsu (`segment`), 3-D multiscale Hessian sheetness (`segment_hessian`), 3-D local adaptive thresholding (`segment_local_adaptive`), six-connected label matching, 3-D finite-volume solver (`solve_x`, supporting linear and no-flow lateral boundaries), and matched voxel-removal controls |
 | `endpoint_solver.py` | Standalone finite-volume solver supporting linear boundary pressure on all faces and no-flow lateral boundaries |
 | `example.py` | Self-contained synthetic 16-bit CT volume demonstration checking homogeneous analytical accuracy and fracture-gap sensitivity |
 | `reproduce_r07.py`, `r07_geometry.npz` | Derived binary masks (`original` and `+6`-voxel `extended`), cell widths in meters, cut coordinates, and 20 MPa parameters reproducing Table VI |
 | `check_r07_independent.py` | Cross-checks `endpoint_solver.py` against `r07_boundaries.csv` |
 | `reproduce_f172.py`, `f172_geometry.npz` | Derived 3-D fracture labels (`0` background, `171` F171, `172` F172), cell widths in meters, and solver verification reproducing Fig. 9, Fig. S5, and Table S8 |
+| `reproduce_table_s9.py` | Standalone offline verification of all 100 heterogeneous dual-function rows (`f172_heterogeneous.csv`) and all six calibration sensitivity variants in Table S9 |
 
 All 3-D arrays follow `(z, y, x)` axis ordering, with `ct_network.solve_x` applying the pressure gradient along the last axis. Full double-precision 20 MPa parameters (`BX-2` fracture and `BX-5` background permeabilities and sensitivities) are stored inside `r07_geometry.npz` and `f172_geometry.npz`.
 
