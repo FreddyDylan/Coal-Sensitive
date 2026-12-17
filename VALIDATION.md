@@ -1,52 +1,47 @@
-# Verification record
+# Verification Record
 
-Date: 2026-10-16. Software version: 0.2.0. The synthetic verification below was performed on 2026-10-15 for version 0.1.0.
+Version: `0.3.0` (2026-12-17).
 
-## Verified environment
+## 1. Core Network Package (`coal_sensitive.py`)
 
-- Platform: macOS, Apple Silicon (arm64).
-- Python: 3.12.14.
-- NumPy: 2.2.6; SciPy: 1.17.1.
-- Numerical libraries: the OpenBLAS wheels pinned by SHA-256 in `requirements-macos-py312.txt`.
-
-A fresh virtual environment was created, the software was built into a wheel and installed, and the tests and examples were copied into a separate temporary directory containing no source module. The installed package passed **24 automated tests** and **five synthetic example cases**. The installed `coal-sensitive` command also produced the five expected loading states.
+Run the automated test suite and synthetic verification benchmarks from the repository root:
 
 ```bash
-python -m pip install -r requirements-macos-py312.txt .
-python -W error::RuntimeWarning -m unittest -v test_coal_sensitive
-python -W error::RuntimeWarning run_examples.py
+python -m unittest -v test_coal_sensitive
+python run_examples.py
 coal-sensitive example_case.json --output results/series.json
 ```
 
-For the heterogeneous voxel example over 3.70, 10.00 and 20.00 MPa:
+The 24 unit tests and five synthetic examples verify:
 
-- Maximum relative flow-conservation residual: 1.012e-14.
-- Maximum relative mismatch between internal dissipation and boundary work: 1.184e-15.
+- Closed-form permeability and stress sensitivity for series, parallel, and homogeneous voxel domains (maximum relative error $< 10^{-15}$).
+- Exact agreement between the explicit hydraulic graph and the condensed face-eliminated voxel solver on permeability tensors, stress derivatives, and individual fracture contributions (maximum relative discrepancy $< 10^{-13}$).
+- Agreement between analytical dissipation-weighted tensor derivatives and central finite differences within smooth intervals ($< 10^{-9}$) and one-sided differences at interpolation knots ($< 2\times10^{-6}$ for $\Delta\sigma = 10^{-5}$ MPa).
+- Interior flow conservation and equality between boundary work and total viscous dissipation across heterogeneous networks ($< 10^{-11}$).
 
-The explicit graph and condensed voxel solver agree on permeability tensors, their stress derivatives and individual fracture contributions. Finite differences independently check the derivatives. Series, parallel and homogeneous-volume solutions are checked against closed-form expressions. Assertions and their tolerances are available in `test_coal_sensitive.py`.
-
-## Implementation provenance
-
-The `Graph`, `Solution`, `solve`, conductance functions and labelled-volume adapter retain the numerical implementation of the research code. The `CondensedVoxel` constructor and solve kernel retain its exact face elimination and original half-channel contribution recovery. Their Python abstract syntax trees were compared during packaging and matched. The public first-loading response and JSON interfaces expose these kernels without dependencies on project directories or private datasets.
-
-## Platform note
-
-An initial Python 3.10 installation on this Apple Silicon machine selected a SciPy 1.15.3 wheel that failed to load. A SciPy 1.14.1 attempt loaded but the accompanying numerical-library combination raised matrix-multiplication warnings during strict tests. The Python 3.12 OpenBLAS environment above passed with runtime warnings treated as errors. Use that recorded environment to reproduce this local verification.
-
-## Field-data cases
-
-The two released field-data cases were rerun with the released code on 2026-10-16 (NumPy 2.2.6, SciPy 1.15.3, Linux x86-64):
+## 2. Downsampled Subvolume Cases (`real_cases/`)
 
 ```bash
 cd real_cases
 python run_real_cases.py --output results --verify
 ```
 
-- 100/F007 (BX-2): worst relative deviation from the shipped tables, 1.1e-13 (series) and 1.5e-11 (contributions; the largest F007 contribution terms are of order 1e-7 MPa^-1).
-- 60/F039 (BX-2): worst relative deviation 4.8e-14 (series and contributions).
+Reconstructs the first-loading conductances from the calibration data and verifies all 10 stress states and 3 Cartesian directions for `100/F007` and `60/F039` against the archived CSV tables (worst relative deviation $< 3\times10^{-11}$).
 
-Endpoint values at 20 MPa reproduce the manuscript: 100/F007 $S_z=0.41541412$ MPa$^{-1}$ with $J_{F005}=0.366355$, $J_{F006}=0.046541$, $J_{F007}=6.42\times10^{-7}$ and background $0.002518$ MPa$^{-1}$; the 60/F039 x-direction fracture energy fraction falls from 0.690676 to 0.414461 between 3.70 and 20.00 MPa. These checks reproduce the manuscript result tables from the released inputs; they are a reproducibility record, not an independent validation of the model on new data.
+## 3. Native-Resolution Segmentation and Boundary Study (`segmentation_study/`)
 
-## Interpretation
+```bash
+cd segmentation_study
+python example.py
+python reproduce_r07.py
+python check_r07_independent.py .
+python reproduce_f172.py --geometry f172_geometry.npz
+```
 
-These results verify the numerical implementation with synthetic inputs and reproduce the manuscript result tables from the released field-data case inputs. Experimental prediction validation for other datasets requires the corresponding measured calibration curves, reviewed CT labels and the comparison protocol described in the research study.
+These scripts verify:
+
+- End-to-end synthetic 16-bit CT segmentation, label matching, homogeneous analytical check, and cross-section removal under linear and no-flow lateral boundaries (`example.py`).
+- Exact reproduction of manuscript Table VI for junction R07 in `60/F039` across original and enlarged subvolumes under both boundary conditions (`reproduce_r07.py`) and independent solver cross-check (`check_r07_independent.py`, worst relative deviation $< 10^{-11}$).
+- Full 3-D pressure solutions reproducing Fig. 9, Supplementary Fig. S5, and all 18 fixed-mask F171/F172 label-boundary partitions in Supplementary Table S8 (`reproduce_f172.py --geometry f172_geometry.npz`).
+
+All checks confirm internal numerical consistency and reproducibility of the manuscript tables from the released derived inputs; independent experimental validation on other coal samples requires matched flow tests and CT scans on the same specimens.

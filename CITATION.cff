@@ -1,17 +1,36 @@
 cff-version: 1.2.0
 message: "If you use this software, cite this repository with the version and commit identifier."
 type: software
-title: "Coal-Sensitive: Hydraulic network modelling of coal permeability stress sensitivity"
+title: "Coal-Sensitive: Hydraulic network modeling of coal permeability stress sensitivity and fracture contributions"
 authors:
-  - name: "Coal-Sensitive contributors"
-version: 0.2.0
-date-released: 2026-10-16
+  - family-names: "Fang"
+    given-names: "Yu"
+    orcid: "https://orcid.org/0000-0001-8664-4816"
+    affiliation: "Southwest Petroleum University"
+  - family-names: "Chen"
+    given-names: "Minjun"
+    orcid: "https://orcid.org/0000-0002-4601-3726"
+    affiliation: "Southwest Petroleum University"
+  - family-names: "Chen"
+    given-names: "Xueni"
+    orcid: "https://orcid.org/0009-0002-7251-138X"
+    affiliation: "Southwest Petroleum University"
+  - family-names: "Chen"
+    given-names: "Yan"
+    orcid: "https://orcid.org/0009-0004-8225-3905"
+    affiliation: "Southwest Petroleum University"
+  - family-names: "Wang"
+    given-names: "Xin"
+    orcid: "https://orcid.org/0000-0002-4688-2948"
+    affiliation: "Southwest Petroleum University"
+version: 0.3.0
+date-released: 2026-12-17
 repository-code: "https://github.com/FreddyDylan/Coal-Sensitive"
 url: "https://github.com/FreddyDylan/Coal-Sensitive"
 license: MIT
 keywords:
   - Coal permeability
+  - Fracture contribution
+  - Image segmentation
   - Stress sensitivity
-  - Fracture network
-  - Permeability upscaling
-  - Computational geosciences
+  - X-ray computed tomography

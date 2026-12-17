@@ -1,7 +1,8 @@
 """Coal permeability, stress sensitivity and fracture contributions.
 
 Lengths, permeability, viscosity and volume use SI units; stress uses MPa.
-The graph and voxel kernels originate from the REV55 research implementation.
+Implements linear, single-phase finite-volume hydraulic networks with exact
+interior-face elimination and dissipation-weighted stress-sensitivity decomposition.
 """
 from __future__ import annotations
 
@@ -217,7 +218,7 @@ def graph_from_labels(labels, spacing_xyz_m, phases: dict[int, PhasePrior], visc
                       origin_xyz_m=(0, 0, 0), *, max_cells=20000) -> Graph:
     """Read [z,y,x] integer labels; -1 is outside, every other label is explicit.
 
-    Boundary values are affine pressures at EXTERIOR CELL FACES. Volume is the
+    Boundary values are linear pressures prescribed at EXTERIOR CELL FACES. Volume is the
     actual voxel-union volume, not an assumed sphere volume. Cropping a sphere
     on this grid is an approximation and requires a subsequent resolution study.
     This adapter does not segment grayscale CT or infer water/filled-fracture K.
@@ -228,7 +229,7 @@ def graph_from_labels(labels, spacing_xyz_m, phases: dict[int, PhasePrior], visc
     spacing = np.asarray(spacing_xyz_m, float)
     origin = np.asarray(origin_xyz_m, float)
     if spacing.shape != (3,) or np.any(spacing <= 0) or not np.all(np.isfinite(spacing)):
-        raise ModelInputError("Supply three positive voxel sizes in x,y,z order (metres)")
+        raise ModelInputError("Supply three positive voxel sizes in x,y,z order (meters)")
     if origin.shape != (3,) or not np.all(np.isfinite(origin)):
         raise ModelInputError("Origin must contain three finite coordinates")
     count = int(np.count_nonzero(a >= 0))
@@ -270,7 +271,7 @@ def graph_from_labels(labels, spacing_xyz_m, phases: dict[int, PhasePrior], visc
                  tuple(classes), tuple(owners), count * float(np.prod(spacing)), viscosity_Pa_s,
                  {"data_kind": "segmented_volume_with_explicit_priors", "cells": count,
                   "input_shape_zyx": list(a.shape), "spacing_xyz_m": spacing.tolist(),
-                  "origin_xyz_m": origin.tolist(), "boundary": "affine pressure at exterior voxel faces",
+                  "origin_xyz_m": origin.tolist(), "boundary": "linear pressure at exterior voxel faces",
                   "geometry": "voxel union; discretized geometry, not an exact 55 mm sphere",
                   "phase_priors": {str(k): vars(phases[k]) for k in sorted(used)},
                   "prediction_validated": False})

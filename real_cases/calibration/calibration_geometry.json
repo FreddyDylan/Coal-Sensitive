@@ -1,22 +1,21 @@
 {
-  "schema": "rev55-stress-calibration-geometry-v1",
-  "source": "revised 2026-10-07 stress results and reviewed experiment conditions",
+  "schema": "coal-sensitive-calibration-geometry-v1",
+  "source": "First-loading axial nitrogen permeability measurements and specimen dimensions",
   "reference_stress_MPa": 3.7,
   "maximum_stress_MPa": 20.0,
-  "note": "First-loading calibration interval common to BX-2/BX-4/BX-8 and the BX-5 control.",
+  "note": "Common first-loading effective-stress interval shared by filled specimens BX-2, BX-4, and BX-8 and the unfilled control BX-5.",
   "background_reference": {
     "sample": "BX-5",
-    "preparation": "axially_split_reclosed_unfilled",
-    "label": "split/reclosed unfilled control",
+    "preparation": "axially_split_remated_unfilled",
+    "label": "split, re-mated unfilled control",
     "intact_matrix_measurement_available": false,
-    "model_role": "effective_background_proxy",
-    "model_assumption": "The split/reclosed BX-5 control curve approximates the non-fracture-region response; the test conditions of the reported pre-split 0.0025 mD value are pending verification and were not used for calibration; the intact-matrix stress response was not separately identified.",
-    "source": "stress experiment detail checklist 0929 (internal document), item 1"
+    "model_role": "effective_background_function",
+    "model_assumption": "The split, re-mated unfilled BX-5 control defines the effective background permeability function; intact-matrix permeability was not separately measured."
   },
   "model_assumptions": [
-    "one centered axial split plane, based on confirmed half-core preparation",
-    "parallel axial effective background and effective filled-fracture flow",
-    "the BX-5 split/reclosed/unfilled specimen response is an effective background proxy, not an independently measured intact matrix law"
+    "single centered axial split plane across each cylindrical specimen",
+    "parallel axial flow through the filled fracture strip and surrounding background coal",
+    "BX-5 serves as the effective background permeability function including residual split contacts"
   ],
   "samples": {
     "BX-2": {
@@ -28,11 +27,11 @@
       "specimen_length_mm": 49.95,
       "specimen_axial_direction": "Z",
       "fracture_arrangement": "single_centered_axial_through",
-      "fracture_position_source": "user-confirmed axial halving",
+      "fracture_position_source": "centered axial split preparation",
       "aperture_mm": 0.25,
-      "aperture_basis": "nominal value, experiment records",
+      "aperture_basis": "nominal fracture width",
       "fracture_area_fraction": 0.01284521736555927,
-      "description": "BX-2 (length 4.995 cm, diameter 2.478 cm, 0.25 mm aperture, 63% mineral fill, no proppant)"
+      "description": "BX-2 (length 49.95 mm, diameter 24.78 mm, nominal width 0.25 mm, powdered mineral filling without proppant)"
     },
     "BX-4": {
       "confirmed": true,
@@ -43,11 +42,11 @@
       "specimen_length_mm": 50.0,
       "specimen_axial_direction": "Z",
       "fracture_arrangement": "single_centered_axial_through",
-      "fracture_position_source": "user-confirmed axial halving",
+      "fracture_position_source": "centered axial split preparation",
       "aperture_mm": 0.25,
-      "aperture_basis": "nominal value, experiment records",
+      "aperture_basis": "nominal fracture width",
       "fracture_area_fraction": 0.012829685585239281,
-      "description": "BX-4 (length 5.0 cm, diameter 2.481 cm, 0.25 mm aperture, 63% mineral fill, with proppant)"
+      "description": "BX-4 (length 50.00 mm, diameter 24.81 mm, nominal width 0.25 mm, powdered mineral filling with ceramic proppant)"
     },
     "BX-8": {
       "confirmed": true,
@@ -58,11 +57,11 @@
       "specimen_length_mm": 50.02,
       "specimen_axial_direction": "Z",
       "fracture_arrangement": "single_centered_axial_through",
-      "fracture_position_source": "user-confirmed axial halving",
+      "fracture_position_source": "centered axial split preparation",
       "aperture_mm": 0.42,
-      "aperture_basis": "design value",
+      "aperture_basis": "design fracture width",
       "fracture_area_fraction": 0.020558914587451096,
-      "description": "BX-8 (length 5.002 cm, diameter 2.601 cm, 0.42 mm design aperture, 37% mineral fill, with proppant)"
+      "description": "BX-8 (length 50.02 mm, diameter 26.01 mm, design width 0.42 mm, powdered mineral filling with ceramic proppant)"
     }
   }
 }

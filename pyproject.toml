@@ -4,13 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coal-sensitive"
-version = "0.2.0"
-description = "Hydraulic network modelling of coal permeability stress sensitivity and fracture contributions"
+version = "0.3.0"
+description = "Hydraulic network modeling of coal permeability stress sensitivity and fracture contributions"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
-authors = [{name = "Coal-Sensitive contributors"}]
+authors = [
+  {name = "Yu Fang", email = "fangyu@swpu.edu.cn"},
+  {name = "Minjun Chen"},
+  {name = "Xueni Chen"},
+  {name = "Yan Chen"},
+  {name = "Xin Wang"},
+]
 dependencies = ["numpy>=1.26,<3", "scipy>=1.14,<2"]
+
+[project.optional-dependencies]
+segmentation = ["scikit-image>=0.22"]
 
 [project.urls]
 Repository = "https://github.com/FreddyDylan/Coal-Sensitive"

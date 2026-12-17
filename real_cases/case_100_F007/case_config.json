@@ -52,7 +52,7 @@
     "1000000": {
       "class": "BX-5",
       "fracture_id": null,
-      "description": "unresolved high-gray voxels; assigned the effective background response with no fracture ownership"
+      "description": "unassigned high-attenuation voxels; assigned the effective background permeability function with no fracture label"
     },
     "5": {
       "class": "BX-2",
@@ -79,7 +79,6 @@
   "provenance": {
     "label_file": "labels.npy",
     "label_sha256": "44f13279e6e81fec877d0c06d80806ed9a7ad5cd8018c60877adaa6eb4d122ad",
-    "internal_result_sha256": "33d2b7617be48f6e10df731dbe69ef9a3431fa4ccaae4ee4cfed795c2567e0b0",
-    "note": "labels.npy is byte-identical to the label volume used in the internal 212-ROI recomputation (2026-10-08). The result tables in this folder were exported from the internal per-case result file; run_real_cases.py reproduces them with the released code."
+    "note": "Downsampled 20x20x20 label volume for subvolume 100/F007; run_real_cases.py reproduces the accompanying series and contribution tables."
   }
 }
