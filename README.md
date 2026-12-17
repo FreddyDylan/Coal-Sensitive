@@ -99,7 +99,7 @@ Additional unit tests (`test_coal_sensitive.py`) verify flow conservation, bound
 ## Subvolume datasets and segmentation study
 
 - [`real_cases/`](real_cases/README.md) contains two downsampled $20^3$-voxel subvolumes (`100/F007` and `60/F039`), shared calibration curves, and 212-subvolume endpoint tables under linear boundary pressure.
-- [`segmentation_study/`](segmentation_study/README.md) contains the native-resolution MAD–Otsu and fixed-interval segmentation routines, linear vs. no-flow lateral boundary comparisons across all 212 subvolumes, permeability-contrast tests, matched voxel-removal controls, derived binary masks (`r07_geometry.npz` and `f172_geometry.npz`), and scripts reproducing Table VI and Supplementary Table S8.
+- [`segmentation_study/`](segmentation_study/README.md) contains the native-resolution MAD–Otsu and fixed-interval segmentation routines, 3-D multiscale Hessian and local adaptive baseline comparisons, linear vs. no-flow lateral boundary comparisons across all 212 subvolumes, heterogeneous dual-function and permeability-contrast tests, same-resolution nested scaling and oversampling benchmarks, matched voxel-removal controls, derived binary masks (`r07_geometry.npz` and `f172_geometry.npz`), and scripts reproducing Table VI and Supplementary Table S8.
 
 Complete raw CT volumes and laboratory records remain outside this repository and are available from the corresponding author upon reasonable request under applicable data agreements.
 

@@ -54,6 +54,10 @@ All 3-D arrays follow `(z, y, x)` axis ordering, with `ct_network.solve_x` apply
 | `common_intensity_rankings.csv` | Corresponding rankings under fixed-interval thresholding across the nine multilabel subvolumes |
 | `boundary_rankings.csv` | All 138 directional solutions at 20 MPa across native, MAD–Otsu, and fixed-interval masks under linear and no-flow lateral boundaries (Table S3) |
 | `f172_dissipation.csv`, `f172_label_boundary.csv` | Viscous dissipation fractions and all 18 fixed-mask F171/F172 label-boundary partitions in 100/F172 (Table S8) |
+| `f172_heterogeneous.csv` | Heterogeneous dual-function sensitivity tests on 100/F172 (BX-2 paired with BX-4 or BX-8 in both label assignments across the reference, fixed-interval, and 18 fixed-mask partitions; Table S9) |
+| `multilabel_baselines_summary.csv`, `multilabel_baselines_rankings.csv` | Comparison of MAD–Otsu, fixed-interval, 3-D multiscale Hessian sheetness (bright and unsigned), and 3-D local adaptive thresholding across all nine multilabel subvolumes under both boundary conditions (Table S10) |
+| `madotsu_all_212.csv` | Full 212-subvolume (636 directional pairs) native-grid MAD–Otsu versus reference audit under linear and no-flow lateral boundaries (Table S10) |
+| `nested_scaling_r07.csv`, `nested_scaling_multilabel.csv` | Same-resolution nested subvolume scaling and oversampling (skin-zone) benchmarks for 60/F039 ($40^3$–$120^3$), 100/F172 ($40^3$–$80^3$), and 60/F006 ($40^3$–$80^3$) (Table S11) |
 
 ### Boundary Conditions, Contrast, and Matched Voxel Removal
 
